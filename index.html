@@ -21,6 +21,15 @@
         color: white;
       }
 
+      body.low-motion {
+        background: radial-gradient(circle at top, #2a0404, #070707 70%) fixed;
+      }
+
+      body.low-motion .overlay {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
       .overlay {
         width: 100%;
         min-height: 100vh;
@@ -79,7 +88,7 @@
       }
 
       .search-box {
-        margin-bottom: 15px;
+        margin-bottom: 10px;
         background: rgba(10, 10, 10, 0.7);
         border: 1px solid rgba(255, 0, 0, 0.4);
       }
@@ -124,6 +133,11 @@
         width: auto;
         margin-top: 0;
         cursor: pointer;
+      }
+
+      .paste-hint {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
       }
 
       button {
@@ -184,6 +198,11 @@
         box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
       }
 
+      .note.pinned {
+        border-left-color: #ffd54f;
+        box-shadow: 0 0 18px rgba(255, 213, 79, 0.16);
+      }
+
       .trash-item {
         border-left: 3px solid #ff9800;
       }
@@ -237,6 +256,72 @@
         flex-wrap: wrap;
       }
 
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        font-size: 10px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.15);
+        color: #ddd;
+        width: fit-content;
+      }
+
+      .badge.pin {
+        background: rgba(255, 213, 79, 0.22);
+        color: #ffe082;
+      }
+
+      .badge.new {
+        background: rgba(255, 0, 0, 0.45);
+        color: #fff;
+      }
+
+      .badge.lock {
+        background: rgba(255, 152, 0, 0.25);
+        color: #ffcc80;
+      }
+
+      .tag-chip {
+        display: inline-block;
+        padding: 2px 8px;
+        font-size: 11px;
+        border-radius: 999px;
+        background: rgba(255, 0, 0, 0.18);
+        border: 1px solid rgba(255, 0, 0, 0.35);
+        color: #ffb3b3;
+        cursor: pointer;
+      }
+
+      .reactions-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .reaction-btn {
+        width: auto !important;
+        padding: 4px 9px !important;
+        margin-top: 0 !important;
+        font-size: 12px !important;
+        background: rgba(35, 35, 35, 0.85) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 999px !important;
+      }
+
+      .reaction-btn.active {
+        border-color: #ff4d4d !important;
+        background: rgba(255, 0, 0, 0.28) !important;
+      }
+
       .time-container {
         display: flex;
         justify-content: space-between;
@@ -280,6 +365,7 @@
         max-height: 200px;
         object-fit: cover;
         border-radius: 6px;
+        cursor: zoom-in;
       }
 
       .image-spoiler-blur {
@@ -288,14 +374,14 @@
       }
 
       .image-spoiler-blur::before {
-        content: "SPOILER";
+        content: "SPOILER (click to reveal)";
         position: absolute;
         inset: 0;
         background: rgba(0, 0, 0, 0.92);
         color: rgba(255, 255, 255, 0.9);
         font-size: 11px;
         font-weight: bold;
-        letter-spacing: 1px;
+        letter-spacing: 0.8px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -308,6 +394,24 @@
       .image-spoiler-blur.revealed::before {
         opacity: 0;
         pointer-events: none;
+      }
+
+      .rehide-btn {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        z-index: 11;
+        width: auto !important;
+        padding: 2px 7px !important;
+        margin: 0 !important;
+        font-size: 10px !important;
+        background: rgba(0, 0, 0, 0.75) !important;
+        border-radius: 4px !important;
+        display: none;
+      }
+
+      .image-spoiler-blur.revealed .rehide-btn {
+        display: block;
       }
 
       .spoiler {
@@ -326,15 +430,124 @@
         user-select: text;
       }
 
-      .badge {
-        display: inline-block;
-        padding: 2px 6px;
-        font-size: 10px;
-        border-radius: 4px;
-        background: rgba(255, 255, 255, 0.15);
-        color: #ddd;
-        margin-bottom: 6px;
-        width: fit-content;
+      .filter-bar {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        justify-content: center;
+      }
+
+      .filter-btn {
+        width: auto;
+        padding: 6px 12px;
+        margin-top: 0;
+        font-size: 12px;
+        background: rgba(40, 40, 40, 0.85);
+      }
+
+      .filter-btn.active {
+        background: linear-gradient(45deg, red, #ff4d4d);
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.92);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        padding: 20px;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 92vw;
+        max-height: 85vh;
+        border-radius: 10px;
+        object-fit: contain;
+        transition: transform 0.2s ease;
+      }
+
+      .lightbox-controls {
+        position: fixed;
+        bottom: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .lightbox-controls button {
+        width: auto;
+        margin-top: 0;
+        padding: 8px 14px;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.78);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+        padding: 20px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-width: 460px;
+        background: rgba(20, 20, 20, 0.95);
+        border: 1px solid rgba(255, 0, 0, 0.45);
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 0, 0, 0.2);
+        text-align: left;
+      }
+
+      .modal-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        text-shadow: 0 0 8px rgba(255, 0, 0, 0.7);
+      }
+
+      .modal-message {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.45;
+      }
+
+      .modal-textarea {
+        width: 100%;
+        min-height: 110px;
+        margin-top: 12px;
+        resize: vertical;
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .modal-actions button {
+        width: auto;
+        margin-top: 0;
+        padding: 9px 16px;
+        font-size: 13px;
       }
     </style>
   </head>
@@ -351,6 +564,9 @@
             onkeydown="if(event.key==='Enter') login()"
           />
           <button onclick="login()">ENTER</button>
+          <button class="btn-secondary" onclick="toggleLowMotion()">
+            🎞 Toggle Low Motion
+          </button>
         </div>
       </div>
 
@@ -359,6 +575,9 @@
           <h1>Mode</h1>
           <button onclick="mode('writer')">Writer</button>
           <button onclick="mode('viewer')">Viewer</button>
+          <button class="btn-secondary" onclick="toggleLowMotion()">
+            🎞 Toggle Low Motion
+          </button>
         </div>
       </div>
 
@@ -370,19 +589,29 @@
             id="writerSearchInput"
             class="search-box"
             type="text"
-            placeholder="🔍 Search words or dates (e.g. 'Oct 24', 'secret')..."
+            placeholder="🔍 Search words, tags, or dates..."
             oninput="loadWriter()"
           />
+          <div id="writerTagBar" class="filter-bar"></div>
 
           <textarea
             id="noteInput"
-            placeholder="What's on your mind? (||spoiler||)"
+            placeholder="What's on your mind? (||spoiler||) — paste images too!"
             rows="3"
+            oninput="saveDraft('note', this.value)"
+            onpaste="handlePasteImages(event, 'noteFiles', 'notePastePreview')"
             onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); addNote(); }"
           ></textarea>
 
+          <input
+            id="noteTagsInput"
+            type="text"
+            placeholder="Tags (comma-separated, e.g. late-night, lore, rant)"
+          />
+
           <div class="upload-panel">
             <input type="file" id="noteFiles" accept="image/*" multiple />
+            <div id="notePastePreview" class="paste-hint"></div>
             <label class="spoiler-toggle">
               <input type="checkbox" id="noteFilesSpoiler" />
               Spoiler All Images?
@@ -406,9 +635,10 @@
             id="viewerSearchInput"
             class="search-box"
             type="text"
-            placeholder="🔍 Search words or dates (e.g. 'Oct 24', 'secret')..."
+            placeholder="🔍 Search words, tags, or dates..."
             oninput="loadViewer()"
           />
+          <div id="viewerTagBar" class="filter-bar"></div>
 
           <button onclick="back()">Back</button>
           <div id="viewerNotes"></div>
@@ -427,9 +657,46 @@
           >
             Items are permanently deleted after 30 days.
           </p>
+          <input
+            id="trashSearchInput"
+            class="search-box"
+            type="text"
+            placeholder="🔍 Search deleted items..."
+            oninput="loadTrash()"
+          />
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all" onclick="setTrashFilter('all')">All</button>
+            <button class="filter-btn" data-filter="note" onclick="setTrashFilter('note')">Notes</button>
+            <button class="filter-btn" data-filter="reply" onclick="setTrashFilter('reply')">Comments</button>
+            <button class="filter-btn" data-filter="subReply" onclick="setTrashFilter('subReply')">Sub-Replies</button>
+            <button class="filter-btn" data-filter="writerReply" onclick="setTrashFilter('writerReply')">Responses</button>
+          </div>
+          <div class="button-group" style="justify-content: center; margin-top: 8px;">
+            <button class="btn-danger" onclick="emptyTrash()">Empty Trash</button>
+          </div>
           <button onclick="show('writerPage')">Back to Dashboard</button>
           <div id="trashContainer"></div>
         </div>
+      </div>
+    </div>
+
+    <div id="lightbox" class="lightbox" onclick="if(event.target===this) closeLightbox()">
+      <img id="lightboxImg" src="" alt="Expanded view" />
+      <div class="lightbox-controls">
+        <button class="btn-secondary" onclick="prevLightbox()">◀ Prev</button>
+        <button class="btn-secondary" onclick="zoomLightbox(0.25)">Zoom +</button>
+        <button class="btn-secondary" onclick="zoomLightbox(-0.25)">Zoom -</button>
+        <button class="btn-secondary" onclick="nextLightbox()">Next ▶</button>
+        <button class="btn-danger" onclick="closeLightbox()">Close (Esc)</button>
+      </div>
+    </div>
+
+    <div id="appModal" class="modal-backdrop" onclick="handleModalBackdropClick(event)">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div id="modalTitle" class="modal-title">Notice</div>
+        <div id="modalMessage" class="modal-message"></div>
+        <textarea id="modalInput" class="modal-textarea" style="display: none;"></textarea>
+        <div id="modalActions" class="modal-actions"></div>
       </div>
     </div>
 
@@ -462,9 +729,187 @@
 
       const PASS = "0420";
       const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+      const EMOJIS = ["🕷", "❤️", "💀", "🙄", "😏"];
+      const LAST_SEEN_KEY = "thoughtz_last_seen";
+      const LOW_MOTION_KEY = "thoughtz_low_motion";
 
       let notes = [];
       let trashItems = [];
+      let trashFilter = "all";
+      let activeTagFilter = "";
+      let pastedFilesMap = new Map();
+      let lightboxImages = [];
+      let lightboxIndex = 0;
+      let lightboxZoom = 1;
+      let modalResolver = null;
+      let modalDismissible = true;
+
+      if (localStorage.getItem(LOW_MOTION_KEY) === "1") {
+        document.body.classList.add("low-motion");
+      }
+
+      function openModal({
+        title = "Notice",
+        message = "",
+        mode = "alert",
+        initialValue = "",
+        confirmText = "OK",
+        cancelText = "Cancel",
+        danger = false,
+      }) {
+        const backdrop = document.getElementById("appModal");
+        const titleEl = document.getElementById("modalTitle");
+        const msgEl = document.getElementById("modalMessage");
+        const inputEl = document.getElementById("modalInput");
+        const actionsEl = document.getElementById("modalActions");
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        msgEl.style.display = message ? "block" : "none";
+
+        if (mode === "prompt") {
+          inputEl.style.display = "block";
+          inputEl.value = initialValue || "";
+        } else {
+          inputEl.style.display = "none";
+          inputEl.value = "";
+        }
+
+        actionsEl.innerHTML = "";
+        modalDismissible = mode !== "confirm";
+
+        const finish = (value) => {
+          backdrop.classList.remove("open");
+          const resolve = modalResolver;
+          modalResolver = null;
+          if (resolve) resolve(value);
+        };
+
+        if (mode === "confirm" || mode === "prompt") {
+          const cancelBtn = document.createElement("button");
+          cancelBtn.className = "btn-secondary";
+          cancelBtn.textContent = cancelText;
+          cancelBtn.onclick = () => finish(mode === "prompt" ? null : false);
+          actionsEl.appendChild(cancelBtn);
+        }
+
+        const confirmBtn = document.createElement("button");
+        if (danger) confirmBtn.className = "btn-danger";
+        confirmBtn.textContent = mode === "prompt" ? "Save" : confirmText;
+        confirmBtn.onclick = () => {
+          finish(mode === "prompt" ? inputEl.value : true);
+        };
+        actionsEl.appendChild(confirmBtn);
+
+        backdrop.classList.add("open");
+
+        if (mode === "prompt") {
+          setTimeout(() => {
+            inputEl.focus();
+            inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
+          }, 20);
+        } else {
+          setTimeout(() => confirmBtn.focus(), 20);
+        }
+
+        return new Promise((resolve) => {
+          modalResolver = resolve;
+        });
+      }
+
+      window.handleModalBackdropClick = (event) => {
+        if (event.target !== event.currentTarget || !modalDismissible) return;
+        const backdrop = document.getElementById("appModal");
+        backdrop.classList.remove("open");
+        const resolve = modalResolver;
+        modalResolver = null;
+        if (resolve) resolve(null);
+      };
+
+      const lastSeenTs = Number(localStorage.getItem(LAST_SEEN_KEY) || 0);
+      const savedNoteDraft = localStorage.getItem("thoughtz_draft_note");
+      if (savedNoteDraft) {
+        document.getElementById("noteInput").value = savedNoteDraft;
+      }
+
+      function makeId() {
+        return typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+      }
+
+      function escapeHtml(text) {
+        return String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function saveDraft(key, val) {
+        localStorage.setItem(`thoughtz_draft_${key}`, val);
+      }
+
+      function getUserReactions() {
+        try {
+          const raw = JSON.parse(localStorage.getItem("thoughtz_my_reactions") || "{}");
+          const normalized = {};
+          for (const [key, val] of Object.entries(raw)) {
+            if (Array.isArray(val)) normalized[key] = val;
+            else if (typeof val === "string" && val) normalized[key] = [val];
+            else normalized[key] = [];
+          }
+          return normalized;
+        } catch {
+          return {};
+        }
+      }
+
+      function toggleUserReaction(targetKey, emoji) {
+        const map = getUserReactions();
+        const current = new Set(map[targetKey] || []);
+        let active;
+        if (current.has(emoji)) {
+          current.delete(emoji);
+          active = false;
+        } else {
+          current.add(emoji);
+          active = true;
+        }
+        map[targetKey] = Array.from(current);
+        localStorage.setItem("thoughtz_my_reactions", JSON.stringify(map));
+        return active;
+      }
+
+      window.toggleLowMotion = () => {
+        const enabled = document.body.classList.toggle("low-motion");
+        localStorage.setItem(LOW_MOTION_KEY, enabled ? "1" : "0");
+      };
+
+      window.toggleSpoilerText = (el) => {
+        el.classList.toggle("revealed");
+      };
+
+      window.handlePasteImages = (event, fileInputId, previewId) => {
+        const items = Array.from(event.clipboardData?.items || []);
+        const imageFiles = items
+          .filter((item) => item.type.startsWith("image/"))
+          .map((item) => item.getAsFile())
+          .filter(Boolean);
+
+        if (imageFiles.length === 0) return;
+        event.preventDefault();
+
+        const existing = pastedFilesMap.get(fileInputId) || [];
+        const merged = [...existing, ...imageFiles];
+        pastedFilesMap.set(fileInputId, merged);
+
+        const previewEl = document.getElementById(previewId);
+        if (previewEl) {
+          previewEl.textContent = `📋 ${merged.length} pasted image(s) ready to upload.`;
+        }
+      };
 
       function compressImage(file, maxWidth = 600, quality = 0.6) {
         return new Promise((resolve, reject) => {
@@ -495,7 +940,7 @@
         });
       }
 
-      function highlightQuery(text, query) {
+      function highlightTextSegment(text, query) {
         if (!query) return text;
         const escapeReg = (str) =>
           str.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
@@ -503,49 +948,132 @@
         return text.replace(regex, `<mark class="search-highlight">$1</mark>`);
       }
 
-      function parseSpoilers(text, query = "") {
-        if (!text) return "";
-        let formatted = text
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/\n/g, "<br>");
-
-        formatted = formatted.replace(
-          /\|\|(.*?)\|\|/g,
-          '<span class="spoiler" onclick="this.classList.toggle(\'revealed\')">$1</span>'
-        );
-
-        if (query) {
-          formatted = highlightQuery(formatted, query);
-        }
-
-        return formatted;
+      function highlightQuery(html, query) {
+        if (!query) return html;
+        return html
+          .split(/(<[^>]+>)/g)
+          .map((part) =>
+            part.startsWith("<") ? part : highlightTextSegment(part, query)
+          )
+          .join("");
       }
 
-      function renderMediaMarkup(mediaArray) {
+      function parseSpoilers(text, query = "") {
+        if (!text) return "";
+        let formatted = escapeHtml(text).replace(/\n/g, "<br>");
+        formatted = formatted.replace(
+          /\|\|(.*?)\|\|/g,
+          '<span class="spoiler" onclick="toggleSpoilerText(this)">$1</span>'
+        );
+        return query ? highlightQuery(formatted, query) : formatted;
+      }
+
+      function renderMediaMarkup(mediaArray, noteId = "", scope = "", idxPrefix = "") {
         if (!mediaArray || mediaArray.length === 0) return "";
         let mediaHTML = mediaArray
-          .map((item) => {
+          .map((item, i) => {
+            const src = item.data || item.url || "";
+            if (!src) return "";
             const classes = item.spoiler
               ? "attached-image-container image-spoiler-blur"
               : "attached-image-container";
+            const safeSrc = escapeHtml(src);
+            const toggleBtn =
+              scope === "writer" && noteId
+                ? `<button class="rehide-btn" onclick="event.stopPropagation(); toggleImageSpoiler('${noteId}', '${idxPrefix}${i}')">${
+                    item.spoiler ? "Unspoiler" : "Spoiler"
+                  }</button>`
+                : item.spoiler
+                ? `<button class="rehide-btn" onclick="event.stopPropagation(); this.closest('.attached-image-container').classList.remove('revealed')">Hide</button>`
+                : "";
 
             return `
-            <div class="${classes}" onclick="this.classList.add('revealed')">
-              <img src="${item.data}" class="attached-image" alt="Uploaded asset" loading="lazy" />
+            <div class="${classes}" onclick="handleImageContainerClick(event, this, '${safeSrc}')">
+              ${toggleBtn}
+              <img src="${safeSrc}" class="attached-image" alt="Uploaded asset" loading="lazy" />
             </div>`;
           })
           .join("");
         return `<div class="images-grid">${mediaHTML}</div>`;
       }
 
-      async function processMultipleFiles(fileInput, checkSpoiler) {
-        if (!fileInput || !fileInput.files || fileInput.files.length === 0)
-          return [];
-        let files = Array.from(fileInput.files);
-        let loadedMedia = [];
+      window.handleImageContainerClick = (event, container, src) => {
+        if (event.target.closest("button")) return;
+        if (
+          container.classList.contains("image-spoiler-blur") &&
+          !container.classList.contains("revealed")
+        ) {
+          container.classList.add("revealed");
+          return;
+        }
+        const grid = container.closest(".images-grid");
+        const imgs = Array.from(grid?.querySelectorAll("img") || []).map(
+          (img) => img.src
+        );
+        openLightbox(imgs.length ? imgs : [src], Math.max(0, imgs.indexOf(src)));
+      };
 
+      function openLightbox(imgs, index = 0) {
+        lightboxImages = imgs;
+        lightboxIndex = index;
+        lightboxZoom = 1;
+        const lbImg = document.getElementById("lightboxImg");
+        lbImg.src = lightboxImages[lightboxIndex];
+        lbImg.style.transform = "scale(1)";
+        document.getElementById("lightbox").classList.add("open");
+      }
+
+      window.closeLightbox = () => {
+        document.getElementById("lightbox").classList.remove("open");
+      };
+
+      window.zoomLightbox = (delta) => {
+        lightboxZoom = Math.min(3, Math.max(0.5, lightboxZoom + delta));
+        document.getElementById("lightboxImg").style.transform = `scale(${lightboxZoom})`;
+      };
+
+      window.prevLightbox = () => {
+        if (!lightboxImages.length) return;
+        lightboxIndex =
+          (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+        lightboxZoom = 1;
+        openLightbox(lightboxImages, lightboxIndex);
+      };
+
+      window.nextLightbox = () => {
+        if (!lightboxImages.length) return;
+        lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+        lightboxZoom = 1;
+        openLightbox(lightboxImages, lightboxIndex);
+      };
+
+      document.addEventListener("keydown", (e) => {
+        const modalBackdrop = document.getElementById("appModal");
+        if (modalBackdrop.classList.contains("open")) {
+          if (e.key === "Escape" && modalDismissible) {
+            modalBackdrop.classList.remove("open");
+            const resolve = modalResolver;
+            modalResolver = null;
+            if (resolve) resolve(null);
+          }
+          return;
+        }
+        if (!document.getElementById("lightbox").classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") prevLightbox();
+        if (e.key === "ArrowRight") nextLightbox();
+      });
+
+      async function processMultipleFiles(fileInput, checkSpoiler, previewId = "") {
+        const inputFiles =
+          fileInput && fileInput.files ? Array.from(fileInput.files) : [];
+        const pastedFiles = fileInput
+          ? pastedFilesMap.get(fileInput.id) || []
+          : [];
+        const files = [...inputFiles, ...pastedFiles];
+        if (files.length === 0) return [];
+
+        let loadedMedia = [];
         for (let file of files) {
           try {
             const compressedData = await compressImage(file);
@@ -557,6 +1085,13 @@
           } catch (e) {
             console.error("Skipped media item due to processing limit", e);
           }
+        }
+        if (fileInput) {
+          pastedFilesMap.delete(fileInput.id);
+        }
+        if (previewId) {
+          const previewEl = document.getElementById(previewId);
+          if (previewEl) previewEl.textContent = "";
         }
         return loadedMedia;
       }
@@ -591,49 +1126,206 @@
       }
 
       function noteMatchesQuery(n, query) {
+        if (activeTagFilter) {
+          const tags = (n.tags || []).map((t) => t.toLowerCase());
+          if (!tags.includes(activeTagFilter.toLowerCase())) return false;
+        }
         if (!query) return true;
         const q = query.toLowerCase();
 
         if (n.text && n.text.toLowerCase().includes(q)) return true;
         if (n.time && n.time.toLowerCase().includes(q)) return true;
+        if ((n.tags || []).some((t) => t.toLowerCase().includes(q))) return true;
 
-        if (n.replies && n.replies.length > 0) {
-          for (let r of n.replies) {
-            if (r.text && r.text.toLowerCase().includes(q)) return true;
-            if (r.time && r.time.toLowerCase().includes(q)) return true;
-            if (r.writerReply && r.writerReply.toLowerCase().includes(q))
-              return true;
-            if (r.writerTime && r.writerTime.toLowerCase().includes(q))
-              return true;
+        for (let r of n.replies || []) {
+          if (r.text && r.text.toLowerCase().includes(q)) return true;
+          if (r.time && r.time.toLowerCase().includes(q)) return true;
+          if (r.writerReply && r.writerReply.toLowerCase().includes(q)) return true;
+          if (r.writerTime && r.writerTime.toLowerCase().includes(q)) return true;
 
-            if (r.subReplies) {
-              for (let sr of r.subReplies) {
-                if (sr.text && sr.text.toLowerCase().includes(q)) return true;
-                if (sr.time && sr.time.toLowerCase().includes(q)) return true;
-              }
-            }
+          for (let sr of r.subReplies || []) {
+            if (sr.text && sr.text.toLowerCase().includes(q)) return true;
+            if (sr.time && sr.time.toLowerCase().includes(q)) return true;
           }
         }
         return false;
       }
+
+      function cloneReplies(n) {
+        return JSON.parse(JSON.stringify(n.replies || []));
+      }
+
+      function sortNotes(list) {
+        return [...list].sort((a, b) => {
+          const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+          if (pinDiff !== 0) return pinDiff;
+          return (b.timestamp || 0) - (a.timestamp || 0);
+        });
+      }
+
+      function renderTagBar(containerId) {
+        const bar = document.getElementById(containerId);
+        if (!bar) return;
+        const allTags = Array.from(new Set(notes.flatMap((n) => n.tags || [])));
+        if (!allTags.length) {
+          bar.innerHTML = "";
+          return;
+        }
+        bar.innerHTML =
+          `<button class="filter-btn ${
+            !activeTagFilter ? "active" : ""
+          }" onclick="setTagFilter('')">All Tags</button>` +
+          allTags
+            .map(
+              (tag) =>
+                `<button class="filter-btn ${
+                  activeTagFilter === tag ? "active" : ""
+                }" onclick="setTagFilter('${escapeHtml(tag)}')">#${escapeHtml(
+                  tag
+                )}</button>`
+            )
+            .join("");
+      }
+
+      window.setTagFilter = (tag) => {
+        activeTagFilter = tag;
+        loadWriter();
+        loadViewer();
+      };
+
+      function renderReactions(targetKey, counts = {}) {
+        const myEmojis = getUserReactions()[targetKey] || [];
+        return `<div class="reactions-bar">${EMOJIS.map((emoji) => {
+          const count = counts[emoji] || 0;
+          const active = myEmojis.includes(emoji) ? "active" : "";
+          return `<button class="reaction-btn ${active}" onclick="toggleReaction('${targetKey}', '${emoji}')">${emoji}${
+            count ? ` ${count}` : ""
+          }</button>`;
+        }).join("")}</div>`;
+      }
+
+      window.toggleReaction = async (targetKey, emoji) => {
+        const [noteId, replyIndexStr, subIndexStr] = targetKey.split(":");
+        const n = notes.find((note) => note.id === noteId);
+        if (!n) return;
+
+        const added = toggleUserReaction(targetKey, emoji);
+
+        if (replyIndexStr === undefined) {
+          const reactions = { ...(n.reactions || {}) };
+          reactions[emoji] = added
+            ? (reactions[emoji] || 0) + 1
+            : Math.max(0, (reactions[emoji] || 0) - 1);
+          await updateDoc(doc(db, "notes", noteId), { reactions });
+        } else if (subIndexStr === undefined) {
+          const ri = Number(replyIndexStr);
+          const nextReplies = cloneReplies(n);
+          if (!nextReplies[ri]) return;
+          const reactions = { ...(nextReplies[ri].reactions || {}) };
+          reactions[emoji] = added
+            ? (reactions[emoji] || 0) + 1
+            : Math.max(0, (reactions[emoji] || 0) - 1);
+          nextReplies[ri].reactions = reactions;
+          await updateDoc(doc(db, "notes", noteId), { replies: nextReplies });
+        } else {
+          const ri = Number(replyIndexStr);
+          const si = Number(subIndexStr);
+          const nextReplies = cloneReplies(n);
+          const sub = nextReplies[ri]?.subReplies?.[si];
+          if (!sub) return;
+          const reactions = { ...(sub.reactions || {}) };
+          reactions[emoji] = added
+            ? (reactions[emoji] || 0) + 1
+            : Math.max(0, (reactions[emoji] || 0) - 1);
+          sub.reactions = reactions;
+          await updateDoc(doc(db, "notes", noteId), { replies: nextReplies });
+        }
+      };
+
+      window.togglePin = async (id) => {
+        const n = notes.find((note) => note.id === id);
+        if (!n) return;
+        await updateDoc(doc(db, "notes", id), { pinned: !n.pinned });
+      };
+
+      window.toggleCommentLock = async (id) => {
+        const n = notes.find((note) => note.id === id);
+        if (!n) return;
+        await updateDoc(doc(db, "notes", id), {
+          commentsLocked: !n.commentsLocked,
+        });
+      };
+
+      window.toggleImageSpoiler = async (noteId, pathKey) => {
+        const n = notes.find((note) => note.id === noteId);
+        if (!n) return;
+        if (pathKey.startsWith("note-")) {
+          const idx = Number(pathKey.replace("note-", ""));
+          const images = JSON.parse(JSON.stringify(n.images || []));
+          if (!images[idx]) return;
+          images[idx].spoiler = !images[idx].spoiler;
+          await updateDoc(doc(db, "notes", noteId), { images });
+        }
+      };
 
       window.show = (p) => {
         document
           .querySelectorAll(".page")
           .forEach((x) => x.classList.remove("active"));
         document.getElementById(p).classList.add("active");
+        if (p === "viewerPage") {
+          localStorage.setItem(LAST_SEEN_KEY, String(Date.now()));
+        }
       };
 
-      window.login = () => {
-        if (document.getElementById("pass").value === PASS) show("modePage");
-        else alert("Wrong password");
+      window.login = async () => {
+        if (document.getElementById("pass").value === PASS) {
+          show("modePage");
+        } else {
+          await openModal({
+            title: "Wrong Password",
+            message: "That passcode didn't match. Try the hint again.",
+            mode: "alert",
+          });
+        }
       };
 
       window.mode = (m) => show(m === "writer" ? "writerPage" : "viewerPage");
       window.back = () => show("modePage");
 
+      window.setTrashFilter = (filter) => {
+        trashFilter = filter;
+        document.querySelectorAll(".filter-btn[data-filter]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.filter === filter);
+        });
+        loadTrash();
+      };
+
+      window.emptyTrash = async () => {
+        if (!trashItems.length) return;
+        const ok = await openModal({
+          title: "Empty Trash?",
+          message: "Permanently delete ALL items in trash? This cannot be undone.",
+          mode: "confirm",
+          confirmText: "Empty Trash",
+          danger: true,
+        });
+        if (!ok) return;
+        for (const item of trashItems) {
+          await deleteDoc(doc(db, "trash", item.trashId));
+        }
+      };
+
       onSnapshot(notesRef, (snap) => {
-        notes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        notes = snap.docs.map((d) => ({
+          id: d.id,
+          replies: [],
+          tags: [],
+          reactions: {},
+          pinned: false,
+          commentsLocked: false,
+          ...d.data(),
+        }));
         loadWriter();
         loadViewer();
       });
@@ -646,20 +1338,34 @@
 
       window.addNote = async () => {
         let text = document.getElementById("noteInput").value.trim();
+        let tagsRaw = document.getElementById("noteTagsInput").value;
+        let tags = tagsRaw
+          .split(",")
+          .map((t) => t.trim().replace(/^#/, ""))
+          .filter(Boolean);
         let fileInput = document.getElementById("noteFiles");
         let isSpoiler = document.getElementById("noteFilesSpoiler").checked;
         let btn = document.getElementById("postNoteBtn");
 
-        if (!text && fileInput.files.length === 0) return;
+        const hasPasted = (pastedFilesMap.get("noteFiles") || []).length > 0;
+        if (!text && fileInput.files.length === 0 && !hasPasted) return;
 
         btn.disabled = true;
         btn.innerText = "Uploading...";
 
         try {
-          let imagesData = await processMultipleFiles(fileInput, isSpoiler);
+          let imagesData = await processMultipleFiles(
+            fileInput,
+            isSpoiler,
+            "notePastePreview"
+          );
 
           await addDoc(notesRef, {
             text,
+            tags,
+            pinned: false,
+            commentsLocked: false,
+            reactions: {},
             images: imagesData,
             time: getFormattedDate(),
             timestamp: Date.now(),
@@ -667,20 +1373,35 @@
           });
 
           document.getElementById("noteInput").value = "";
+          document.getElementById("noteTagsInput").value = "";
           fileInput.value = "";
           document.getElementById("noteFilesSpoiler").checked = false;
+          localStorage.removeItem("thoughtz_draft_note");
         } catch (err) {
-          alert("Failed to upload note.");
           console.error(err);
+          await openModal({
+            title: "Upload Failed",
+            message: "Failed to upload note. Please try again.",
+            mode: "alert",
+          });
         } finally {
           btn.disabled = false;
           btn.innerText = "Post Note";
         }
       };
 
-      window.editNote = async (id, old) => {
-        let t = prompt("Edit text:", old);
-        if (t) await updateDoc(doc(db, "notes", id), { text: t });
+      window.editNote = async (id) => {
+        let n = notes.find((note) => note.id === id);
+        if (!n) return;
+        const updated = await openModal({
+          title: "Edit Note",
+          message: "Supports ||spoilers|| and multiple lines.",
+          mode: "prompt",
+          initialValue: n.text || "",
+        });
+        if (updated !== null && updated.trim() !== "") {
+          await updateDoc(doc(db, "notes", id), { text: updated.trim() });
+        }
       };
 
       window.deleteNote = async (id) => {
@@ -697,9 +1418,10 @@
 
       window.deleteReply = async (noteId, replyIndex) => {
         let n = notes.find((note) => note.id === noteId);
-        if (!n || !n.replies[replyIndex]) return;
+        if (!n || !(n.replies || [])[replyIndex]) return;
 
-        let removedReply = n.replies.splice(replyIndex, 1)[0];
+        const nextReplies = cloneReplies(n);
+        const removedReply = nextReplies.splice(replyIndex, 1)[0];
 
         await addDoc(trashRef, {
           type: "reply",
@@ -708,15 +1430,20 @@
           deletedAt: Date.now(),
         });
 
-        await updateDoc(doc(db, "notes", noteId), { replies: n.replies });
+        await updateDoc(doc(db, "notes", noteId), { replies: nextReplies });
       };
 
       window.deleteSubReply = async (noteId, replyIndex, subIndex) => {
         let n = notes.find((note) => note.id === noteId);
-        if (!n || !n.replies[replyIndex] || !n.replies[replyIndex].subReplies)
+        if (
+          !n ||
+          !(n.replies || [])[replyIndex] ||
+          !(n.replies[replyIndex].subReplies || [])[subIndex]
+        )
           return;
 
-        let removedSub = n.replies[replyIndex].subReplies.splice(
+        const nextReplies = cloneReplies(n);
+        const removedSub = nextReplies[replyIndex].subReplies.splice(
           subIndex,
           1
         )[0];
@@ -724,37 +1451,50 @@
         await addDoc(trashRef, {
           type: "subReply",
           parentNoteId: noteId,
+          parentReplyId: nextReplies[replyIndex].id || null,
           replyIndex: replyIndex,
           payload: removedSub,
           deletedAt: Date.now(),
         });
 
-        await updateDoc(doc(db, "notes", noteId), { replies: n.replies });
+        await updateDoc(doc(db, "notes", noteId), { replies: nextReplies });
       };
 
       window.deleteWriterReply = async (noteId, replyIndex) => {
         let n = notes.find((note) => note.id === noteId);
-        if (!n || !n.replies[replyIndex]) return;
+        if (!n || !(n.replies || [])[replyIndex]) return;
+
+        const nextReplies = cloneReplies(n);
+        const target = nextReplies[replyIndex];
 
         const writerPayload = {
-          writerReply: n.replies[replyIndex].writerReply,
-          writerTime: n.replies[replyIndex].writerTime,
-          writerImages: n.replies[replyIndex].writerImages || [],
+          writerReply: target.writerReply || "",
+          writerTime: target.writerTime || "",
+          writerImages: target.writerImages || [],
         };
 
         await addDoc(trashRef, {
           type: "writerReply",
           parentNoteId: noteId,
+          parentReplyId: target.id || null,
           replyIndex: replyIndex,
           payload: writerPayload,
           deletedAt: Date.now(),
         });
 
-        n.replies[replyIndex].writerReply = "";
-        n.replies[replyIndex].writerTime = "";
-        n.replies[replyIndex].writerImages = [];
-        await updateDoc(doc(db, "notes", noteId), { replies: n.replies });
+        target.writerReply = "";
+        target.writerTime = "";
+        target.writerImages = [];
+        await updateDoc(doc(db, "notes", noteId), { replies: nextReplies });
       };
+
+      function findReplyIndex(replies, parentReplyId, fallbackIndex) {
+        if (parentReplyId) {
+          const found = replies.findIndex((r) => r.id === parentReplyId);
+          if (found !== -1) return found;
+        }
+        return replies[fallbackIndex] ? fallbackIndex : -1;
+      }
 
       window.restoreItem = async (trashId) => {
         let item = trashItems.find((t) => t.trashId === trashId);
@@ -766,73 +1506,126 @@
           await addDoc(notesRef, restoredNote);
         } else if (item.type === "reply") {
           let parent = notes.find((n) => n.id === item.parentNoteId);
-          if (parent) {
-            parent.replies.push(item.payload);
-            await updateDoc(doc(db, "notes", parent.id), {
-              replies: parent.replies,
+          if (!parent) {
+            await openModal({
+              title: "Cannot Restore",
+              message: "Original note no longer exists.",
+              mode: "alert",
             });
-          } else {
-            alert("Original note no longer exists.");
             return;
           }
+          const nextReplies = cloneReplies(parent);
+          nextReplies.push(item.payload);
+          await updateDoc(doc(db, "notes", parent.id), {
+            replies: nextReplies,
+          });
         } else if (item.type === "subReply") {
           let parent = notes.find((n) => n.id === item.parentNoteId);
-          if (parent && parent.replies[item.replyIndex]) {
-            if (!parent.replies[item.replyIndex].subReplies) {
-              parent.replies[item.replyIndex].subReplies = [];
-            }
-            parent.replies[item.replyIndex].subReplies.push(item.payload);
-            await updateDoc(doc(db, "notes", parent.id), {
-              replies: parent.replies,
+          if (!parent) {
+            await openModal({
+              title: "Cannot Restore",
+              message: "Parent comment no longer exists.",
+              mode: "alert",
             });
-          } else {
-            alert("Parent comment no longer exists.");
             return;
           }
+          const nextReplies = cloneReplies(parent);
+          const idx = findReplyIndex(
+            nextReplies,
+            item.parentReplyId,
+            item.replyIndex
+          );
+          if (idx === -1) {
+            await openModal({
+              title: "Cannot Restore",
+              message: "Parent comment no longer exists.",
+              mode: "alert",
+            });
+            return;
+          }
+          if (!nextReplies[idx].subReplies) nextReplies[idx].subReplies = [];
+          nextReplies[idx].subReplies.push(item.payload);
+          await updateDoc(doc(db, "notes", parent.id), {
+            replies: nextReplies,
+          });
         } else if (item.type === "writerReply") {
           let parent = notes.find((n) => n.id === item.parentNoteId);
-          if (parent && parent.replies[item.replyIndex]) {
-            parent.replies[item.replyIndex].writerReply =
-              item.payload.writerReply;
-            parent.replies[item.replyIndex].writerTime =
-              item.payload.writerTime;
-            parent.replies[item.replyIndex].writerImages =
-              item.payload.writerImages;
-            await updateDoc(doc(db, "notes", parent.id), {
-              replies: parent.replies,
+          if (!parent) {
+            await openModal({
+              title: "Cannot Restore",
+              message: "Parent comment no longer exists.",
+              mode: "alert",
             });
-          } else {
-            alert("Parent comment no longer exists.");
             return;
           }
+          const nextReplies = cloneReplies(parent);
+          const idx = findReplyIndex(
+            nextReplies,
+            item.parentReplyId,
+            item.replyIndex
+          );
+          if (idx === -1) {
+            await openModal({
+              title: "Cannot Restore",
+              message: "Parent comment no longer exists.",
+              mode: "alert",
+            });
+            return;
+          }
+          nextReplies[idx].writerReply = item.payload.writerReply;
+          nextReplies[idx].writerTime = item.payload.writerTime;
+          nextReplies[idx].writerImages = item.payload.writerImages;
+          await updateDoc(doc(db, "notes", parent.id), {
+            replies: nextReplies,
+          });
         }
 
         await deleteDoc(doc(db, "trash", trashId));
       };
 
       window.deletePermanently = async (trashId) => {
-        if (
-          confirm("Permanently delete this item? This action cannot be undone.")
-        ) {
+        const ok = await openModal({
+          title: "Delete Permanently?",
+          message: "This item will be gone forever and cannot be undone.",
+          mode: "confirm",
+          confirmText: "Delete",
+          danger: true,
+        });
+        if (ok) {
           await deleteDoc(doc(db, "trash", trashId));
         }
       };
 
-      window.addReply = async (id) => {
-        let txt = document.getElementById("r" + id).value.trim();
+      window.addReply = async (id, btnEl) => {
+        let inputEl = document.getElementById("r" + id);
         let fileInput = document.getElementById("rf" + id);
-        let isSpoiler = document.getElementById("rfs" + id).checked;
+        let spoilEl = document.getElementById("rfs" + id);
+        let txt = inputEl.value.trim();
+        let isSpoiler = spoilEl.checked;
+        const hasPasted = (pastedFilesMap.get("rf" + id) || []).length > 0;
 
-        if (!txt && fileInput.files.length === 0) return;
+        if (!txt && fileInput.files.length === 0 && !hasPasted) return;
+
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.innerText = "Posting...";
+        }
 
         try {
-          let imagesData = await processMultipleFiles(fileInput, isSpoiler);
+          let imagesData = await processMultipleFiles(
+            fileInput,
+            isSpoiler,
+            "rfp" + id
+          );
           let n = notes.find((note) => note.id === id);
           if (!n) return;
 
-          n.replies.push({
+          const nextReplies = cloneReplies(n);
+          nextReplies.push({
+            id: makeId(),
             text: txt,
             images: imagesData,
+            reactions: {},
             time: getFormattedDate(),
             subReplies: [],
             writerReply: "",
@@ -840,56 +1633,99 @@
             writerImages: [],
           });
 
-          await updateDoc(doc(db, "notes", id), { replies: n.replies });
+          await updateDoc(doc(db, "notes", id), { replies: nextReplies });
+          inputEl.value = "";
+          fileInput.value = "";
+          spoilEl.checked = false;
+          localStorage.removeItem("thoughtz_draft_reply_" + id);
         } catch (e) {
-          alert("Could not post comment.");
+          await openModal({
+            title: "Error",
+            message: "Could not post comment.",
+            mode: "alert",
+          });
+        } finally {
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.innerText = "Comment";
+          }
         }
       };
 
-      window.addSubReply = async (noteId, replyIndex) => {
+      window.addSubReply = async (noteId, replyIndex, btnEl) => {
         const idKey = `${noteId}-${replyIndex}`;
-        let txt = document.getElementById(`sub-input-${idKey}`).value.trim();
+        let inputEl = document.getElementById(`sub-input-${idKey}`);
         let fileInput = document.getElementById(`sub-file-${idKey}`);
-        let isSpoiler = document.getElementById(`sub-spoil-${idKey}`).checked;
+        let spoilEl = document.getElementById(`sub-spoil-${idKey}`);
+        let txt = inputEl.value.trim();
+        let isSpoiler = spoilEl.checked;
+        const hasPasted =
+          (pastedFilesMap.get(`sub-file-${idKey}`) || []).length > 0;
 
-        if (!txt && fileInput.files.length === 0) return;
+        if (!txt && fileInput.files.length === 0 && !hasPasted) return;
+
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.innerText = "Posting...";
+        }
 
         try {
-          let imagesData = await processMultipleFiles(fileInput, isSpoiler);
+          let imagesData = await processMultipleFiles(
+            fileInput,
+            isSpoiler,
+            `sub-prev-${idKey}`
+          );
           let n = notes.find((note) => note.id === noteId);
           if (!n) return;
 
-          if (!n.replies[replyIndex].subReplies) {
-            n.replies[replyIndex].subReplies = [];
+          const nextReplies = cloneReplies(n);
+          if (!nextReplies[replyIndex].subReplies) {
+            nextReplies[replyIndex].subReplies = [];
           }
 
-          n.replies[replyIndex].subReplies.push({
+          nextReplies[replyIndex].subReplies.push({
+            id: makeId(),
             text: txt,
             images: imagesData,
+            reactions: {},
             time: getFormattedDate(),
           });
 
-          await updateDoc(doc(db, "notes", noteId), { replies: n.replies });
+          await updateDoc(doc(db, "notes", noteId), { replies: nextReplies });
+          inputEl.value = "";
+          fileInput.value = "";
+          spoilEl.checked = false;
         } catch (e) {
-          alert("Could not post sub-reply.");
+          await openModal({
+            title: "Error",
+            message: "Could not post sub-reply.",
+            mode: "alert",
+          });
+        } finally {
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.innerText = "Reply";
+          }
         }
       };
 
-      window.addWriterReply = async (noteId, replyIndex) => {
+      window.addWriterReply = async (noteId, replyIndex, btnEl) => {
         let n = notes.find((note) => note.id === noteId);
         if (!n) return;
 
-        let txt = document
-          .getElementById(`w-input-${noteId}-${replyIndex}`)
-          .value.trim();
-        let fileInput = document.getElementById(
-          `w-file-${noteId}-${replyIndex}`
-        );
+        let inputEl = document.getElementById(`w-input-${noteId}-${replyIndex}`);
+        let fileInput = document.getElementById(`w-file-${noteId}-${replyIndex}`);
         let spoilerInput = document.getElementById(
           `w-spoiler-${noteId}-${replyIndex}`
         );
+        let txt = inputEl.value.trim();
 
         if (!txt && (!fileInput || fileInput.files.length === 0)) return;
+
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.innerText = "Posting...";
+        }
 
         try {
           let imagesData = [];
@@ -900,35 +1736,52 @@
             );
           }
 
-          n.replies[replyIndex].writerReply = txt;
-          n.replies[replyIndex].writerTime = getFormattedDate();
-          n.replies[replyIndex].writerImages = imagesData;
+          const nextReplies = cloneReplies(n);
+          nextReplies[replyIndex].writerReply = txt;
+          nextReplies[replyIndex].writerTime = getFormattedDate();
+          nextReplies[replyIndex].writerImages = imagesData;
 
-          await updateDoc(doc(db, "notes", noteId), { replies: n.replies });
+          await updateDoc(doc(db, "notes", noteId), { replies: nextReplies });
         } catch (e) {
-          alert("Could not post writer response.");
+          await openModal({
+            title: "Error",
+            message: "Could not post writer response.",
+            mode: "alert",
+          });
+        } finally {
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.innerText = "Post Response";
+          }
         }
       };
 
       window.editReply = async (noteId, replyIndex) => {
         let n = notes.find((note) => note.id === noteId);
-        if (!n) return;
-        let updated = prompt("Edit reply:", n.replies[replyIndex].text);
-        if (updated) {
-          n.replies[replyIndex].text = updated;
-          await updateDoc(doc(db, "notes", noteId), { replies: n.replies });
+        if (!n || !(n.replies || [])[replyIndex]) return;
+        const updated = await openModal({
+          title: "Edit Reply",
+          message: "Supports ||spoilers|| and multiple lines.",
+          mode: "prompt",
+          initialValue: n.replies[replyIndex].text || "",
+        });
+        if (updated !== null && updated.trim() !== "") {
+          const nextReplies = cloneReplies(n);
+          nextReplies[replyIndex].text = updated.trim();
+          await updateDoc(doc(db, "notes", noteId), { replies: nextReplies });
         }
       };
 
       window.loadWriter = function () {
+        renderTagBar("writerTagBar");
         let c = document.getElementById("writerNotes");
         let searchVal = (
           document.getElementById("writerSearchInput")?.value || ""
         ).trim();
 
-        let displayNotes = [...notes]
-          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
-          .filter((n) => noteMatchesQuery(n, searchVal));
+        let displayNotes = sortNotes(notes).filter((n) =>
+          noteMatchesQuery(n, searchVal)
+        );
 
         if (displayNotes.length === 0) {
           c.innerHTML = `<p style="margin-top:20px; color:rgba(255,255,255,0.4); font-size:14px;">No matching notes found.</p>`;
@@ -936,7 +1789,7 @@
         }
 
         let htmlBuffer = displayNotes.map((n) => {
-          let repliesMarkup = n.replies
+          let repliesMarkup = (n.replies || [])
             .map((r, ri) => {
               let subRepliesList = (r.subReplies || [])
                 .map(
@@ -944,14 +1797,13 @@
               <div class="sub-reply-container">
                 <span>${parseSpoilers(sr.text, searchVal)}</span>
                 ${renderMediaMarkup(sr.images)}
+                ${renderReactions(`${n.id}:${ri}:${si}`, sr.reactions)}
                 <div class="time-container"><span class="time">${highlightQuery(
-                  sr.time,
+                  escapeHtml(sr.time),
                   searchVal
                 )}</span></div>
                 <div class="button-group">
-                  <button onclick="deleteSubReply('${
-                    n.id
-                  }', ${ri}, ${si})">Delete</button>
+                  <button onclick="deleteSubReply('${n.id}', ${ri}, ${si})">Delete</button>
                 </div>
               </div>`
                 )
@@ -964,50 +1816,70 @@
                    <span>${parseSpoilers(r.writerReply, searchVal)}</span>
                    ${renderMediaMarkup(r.writerImages)}
                    <div class="time-container"><span class="time">${highlightQuery(
-                     r.writerTime || n.time,
+                     escapeHtml(r.writerTime || n.time),
                      searchVal
                    )}</span></div>
                    <div class="button-group">
-                     <button onclick="deleteWriterReply('${
-                       n.id
-                     }', ${ri})">Delete Response</button>
+                     <button onclick="deleteWriterReply('${n.id}', ${ri})">Delete Response</button>
                    </div>
                  </div>`
                 : `<div style="margin-top:10px;">
-                  <input id="w-input-${n.id}-${ri}" placeholder="Write response text..." onkeydown="if(event.key==='Enter') addWriterReply('${n.id}', ${ri})">
+                  <input id="w-input-${n.id}-${ri}" placeholder="Write response text..." onkeydown="if(event.key==='Enter') addWriterReply('${n.id}', ${ri}, this.parentElement.querySelector('button'))">
                   <div class="upload-panel">
                     <input type="file" id="w-file-${n.id}-${ri}" accept="image/*" multiple />
                     <label class="spoiler-toggle"><input type="checkbox" id="w-spoiler-${n.id}-${ri}" /> Spoiler Media?</label>
                   </div>
-                  <div class="button-group"><button onclick="addWriterReply('${n.id}', ${ri})">Post Response</button></div>
+                  <div class="button-group"><button onclick="addWriterReply('${n.id}', ${ri}, this)">Post Response</button></div>
                  </div>`;
 
               return `
               <div class="reply">
                 <span>${parseSpoilers(r.text, searchVal)}</span>
                 ${renderMediaMarkup(r.images)}
+                ${renderReactions(`${n.id}:${ri}`, r.reactions)}
                 <div class="time-container"><span class="time">${highlightQuery(
-                  r.time,
+                  escapeHtml(r.time),
                   searchVal
                 )}</span></div>
+                <div class="button-group">
+                  <button onclick="editReply('${n.id}', ${ri})">Edit</button>
+                  <button onclick="deleteReply('${n.id}', ${ri})">Delete</button>
+                </div>
                 ${subRepliesList}
                 ${writerMarkup}
               </div>`;
             })
             .join("");
 
+          const tagsHtml = (n.tags || [])
+            .map(
+              (t) =>
+                `<span class="tag-chip" onclick="setTagFilter('${escapeHtml(
+                  t
+                )}')">#${escapeHtml(t)}</span>`
+            )
+            .join("");
+
           return `
-            <div class="note">
+            <div class="note ${n.pinned ? "pinned" : ""}">
+              <div class="meta-row">
+                ${n.pinned ? `<span class="badge pin">📌 PINNED</span>` : ""}
+                ${n.commentsLocked ? `<span class="badge lock">🔒 LOCKED</span>` : ""}
+                ${tagsHtml}
+              </div>
               <h3>${parseSpoilers(n.text, searchVal)}</h3>
-              ${renderMediaMarkup(n.images)}
+              ${renderMediaMarkup(n.images, n.id, "writer", "note-")}
+              ${renderReactions(n.id, n.reactions)}
               <div class="time-container"><span class="time">${highlightQuery(
-                n.time,
+                escapeHtml(n.time),
                 searchVal
               )}</span></div>
               <div class="button-group" style="margin-top: 5px;">
-                <button onclick="editNote('${n.id}',\`${
-            n.text
-          }\`)">Edit Note</button>
+                <button onclick="togglePin('${n.id}')">${n.pinned ? "Unpin" : "Pin"}</button>
+                <button onclick="toggleCommentLock('${n.id}')">${
+                  n.commentsLocked ? "Unlock Comments" : "Lock Comments"
+                }</button>
+                <button onclick="editNote('${n.id}')">Edit Note</button>
                 <button onclick="deleteNote('${n.id}')">Delete Note</button>
               </div>
               ${repliesMarkup}
@@ -1018,14 +1890,15 @@
       };
 
       window.loadViewer = function () {
+        renderTagBar("viewerTagBar");
         let c = document.getElementById("viewerNotes");
         let searchVal = (
           document.getElementById("viewerSearchInput")?.value || ""
         ).trim();
 
-        let displayNotes = [...notes]
-          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
-          .filter((n) => noteMatchesQuery(n, searchVal));
+        let displayNotes = sortNotes(notes).filter((n) =>
+          noteMatchesQuery(n, searchVal)
+        );
 
         if (displayNotes.length === 0) {
           c.innerHTML = `<p style="margin-top:20px; color:rgba(255,255,255,0.4); font-size:14px;">No matching notes found.</p>`;
@@ -1033,7 +1906,8 @@
         }
 
         let htmlBuffer = displayNotes.map((n) => {
-          let repliesMarkup = n.replies
+          const isNew = (n.timestamp || 0) > lastSeenTs && lastSeenTs > 0;
+          let repliesMarkup = (n.replies || [])
             .map((r, ri) => {
               const idKey = `${n.id}-${ri}`;
               let subRepliesList = (r.subReplies || [])
@@ -1042,14 +1916,13 @@
               <div class="sub-reply-container">
                 <span>${parseSpoilers(sr.text, searchVal)}</span>
                 ${renderMediaMarkup(sr.images)}
+                ${renderReactions(`${n.id}:${ri}:${si}`, sr.reactions)}
                 <div class="time-container"><span class="time">${highlightQuery(
-                  sr.time,
+                  escapeHtml(sr.time),
                   searchVal
                 )}</span></div>
                 <div class="button-group">
-                  <button onclick="deleteSubReply('${
-                    n.id
-                  }', ${ri}, ${si})">Delete</button>
+                  <button onclick="deleteSubReply('${n.id}', ${ri}, ${si})">Delete</button>
                 </div>
               </div>`
                 )
@@ -1061,68 +1934,98 @@
                    <span>${parseSpoilers(r.writerReply, searchVal)}</span>
                    ${renderMediaMarkup(r.writerImages)}
                    <div class="time-container"><span class="time">${highlightQuery(
-                     r.writerTime || n.time,
+                     escapeHtml(r.writerTime || n.time),
                      searchVal
                    )}</span></div>
                  </div>`
                   : "";
 
-              return `
-              <div class="reply">
-                <span>${parseSpoilers(r.text, searchVal)}</span>
-                ${renderMediaMarkup(r.images)}
-                <div class="time-container"><span class="time">${highlightQuery(
-                  r.time,
-                  searchVal
-                )}</span></div>
-                <div class="button-group">
-                  <button onclick="editReply('${n.id}',${ri})">Edit</button>
-                  <button onclick="deleteReply('${n.id}',${ri})">Delete</button>
-                </div>
-
-                ${subRepliesList}
-                ${writerMarkup}
-
-                <div style="margin-left:20px; margin-top:10px;">
-                  <input id="sub-input-${idKey}" placeholder="Reply to this comment..." style="padding:8px; font-size:13px; margin-top:5px;" onkeydown="if(event.key==='Enter') addSubReply('${
-                n.id
-              }', ${ri})">
+              const subComposer = n.commentsLocked
+                ? ""
+                : `<div style="margin-left:20px; margin-top:10px;">
+                  <input id="sub-input-${idKey}" placeholder="Reply to this comment..." style="padding:8px; font-size:13px; margin-top:5px;" onpaste="handlePasteImages(event, 'sub-file-${idKey}', 'sub-prev-${idKey}')" onkeydown="if(event.key==='Enter') addSubReply('${n.id}', ${ri}, this.parentElement.querySelector('button'))">
                   <div class="upload-panel" style="padding:8px;">
                     <input type="file" id="sub-file-${idKey}" accept="image/*" multiple style="font-size:11px;">
+                    <div id="sub-prev-${idKey}" class="paste-hint"></div>
                     <label class="spoiler-toggle" style="font-size:11px;">
                       <input type="checkbox" id="sub-spoil-${idKey}"> Spoiler Media?
                     </label>
                   </div>
-                  <button onclick="addSubReply('${n.id}', ${ri})">Reply</button>
+                  <button onclick="addSubReply('${n.id}', ${ri}, this)">Reply</button>
+                </div>`;
+
+              return `
+              <div class="reply">
+                <span>${parseSpoilers(r.text, searchVal)}</span>
+                ${renderMediaMarkup(r.images)}
+                ${renderReactions(`${n.id}:${ri}`, r.reactions)}
+                <div class="time-container"><span class="time">${highlightQuery(
+                  escapeHtml(r.time),
+                  searchVal
+                )}</span></div>
+                <div class="button-group">
+                  <button onclick="editReply('${n.id}', ${ri})">Edit</button>
+                  <button onclick="deleteReply('${n.id}', ${ri})">Delete</button>
                 </div>
+
+                ${subRepliesList}
+                ${writerMarkup}
+                ${subComposer}
               </div>`;
             })
             .join("");
 
-          return `
-            <div class="note">
-              <h3>${parseSpoilers(n.text, searchVal)}</h3>
-              ${renderMediaMarkup(n.images)}
-              <div class="time-container"><span class="time">${highlightQuery(
-                n.time,
-                searchVal
-              )}</span></div>
+          const tagsHtml = (n.tags || [])
+            .map(
+              (t) =>
+                `<span class="tag-chip" onclick="setTagFilter('${escapeHtml(
+                  t
+                )}')">#${escapeHtml(t)}</span>`
+            )
+            .join("");
 
-              <input id="r${
+          const replyDraft =
+            localStorage.getItem("thoughtz_draft_reply_" + n.id) || "";
+          const commentComposer = n.commentsLocked
+            ? `<p style="margin-top:10px; font-size:12px; color:#ffcc80;">🔒 Comments are locked on this note.</p>`
+            : `
+              <input id="r${n.id}" value="${escapeHtml(
+                replyDraft
+              )}" placeholder="Leave a thought..." oninput="saveDraft('reply_${
                 n.id
-              }" placeholder="Leave a thought..." onkeydown="if(event.key==='Enter') addReply('${
-            n.id
-          }')">
+              }', this.value)" onpaste="handlePasteImages(event, 'rf${
+                n.id
+              }', 'rfp${n.id}')" onkeydown="if(event.key==='Enter') addReply('${
+                n.id
+              }', this.parentElement.querySelector('.comment-btn'))">
               <div class="upload-panel">
                 <input type="file" id="rf${n.id}" accept="image/*" multiple />
+                <div id="rfp${n.id}" class="paste-hint"></div>
                 <label class="spoiler-toggle"><input type="checkbox" id="rfs${
                   n.id
                 }" /> Spoiler Media?</label>
               </div>
-              <div class="button-group"><button onclick="addReply('${
+              <div class="button-group"><button class="comment-btn" onclick="addReply('${
                 n.id
-              }')">Comment</button></div>
+              }', this)">Comment</button></div>`;
 
+          return `
+            <div class="note ${n.pinned ? "pinned" : ""}">
+              <div class="meta-row">
+                ${n.pinned ? `<span class="badge pin">📌 PINNED</span>` : ""}
+                ${isNew ? `<span class="badge new">NEW</span>` : ""}
+                ${n.commentsLocked ? `<span class="badge lock">🔒 LOCKED</span>` : ""}
+                ${tagsHtml}
+              </div>
+              <h3>${parseSpoilers(n.text, searchVal)}</h3>
+              ${renderMediaMarkup(n.images)}
+              ${renderReactions(n.id, n.reactions)}
+              <div class="time-container"><span class="time">${highlightQuery(
+                escapeHtml(n.time),
+                searchVal
+              )}</span></div>
+
+              ${commentComposer}
               ${repliesMarkup}
             </div>`;
         });
@@ -1132,19 +2035,31 @@
 
       function loadTrash() {
         let container = document.getElementById("trashContainer");
-        if (!trashItems || trashItems.length === 0) {
+        let q = (document.getElementById("trashSearchInput")?.value || "")
+          .trim()
+          .toLowerCase();
+
+        let filteredTrash = [...trashItems]
+          .filter((item) => trashFilter === "all" || item.type === trashFilter)
+          .filter((item) => {
+            if (!q) return true;
+            const hay = `${item.payload?.text || ""} ${
+              item.payload?.writerReply || ""
+            } ${item.payload?.time || ""}`.toLowerCase();
+            return hay.includes(q);
+          })
+          .sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+
+        if (filteredTrash.length === 0) {
           container.innerHTML = `<p style="margin-top:20px; color:rgba(255,255,255,0.4); font-size:14px;">Trash bin is empty.</p>`;
           return;
         }
 
-        let sortedTrash = [...trashItems].sort(
-          (a, b) => (b.deletedAt || 0) - (a.deletedAt || 0)
-        );
-
-        let htmlBuffer = sortedTrash.map((item) => {
+        let htmlBuffer = filteredTrash.map((item) => {
           const daysLeft = getDaysRemaining(item.deletedAt);
           let contentSnippet = "";
           let badgeLabel = "";
+          let itemTime = item.payload?.time || "Recently";
 
           if (item.type === "note") {
             badgeLabel = "Note";
@@ -1160,6 +2075,7 @@
                               ${renderMediaMarkup(item.payload.images)}`;
           } else if (item.type === "writerReply") {
             badgeLabel = "Writer Response";
+            itemTime = item.payload.writerTime || "Recently";
             contentSnippet = `<span>${parseSpoilers(
               item.payload.writerReply
             )}</span>
@@ -1171,18 +2087,14 @@
               <span class="badge">${badgeLabel}</span>
               ${contentSnippet}
               <div class="time-container">
-                <span class="time">${item.payload.time || "Recently"}</span>
+                <span class="time">${escapeHtml(itemTime)}</span>
                 <span class="countdown">⏳ ${daysLeft} ${
             daysLeft === 1 ? "day" : "days"
           } remaining</span>
               </div>
               <div class="button-group" style="margin-top: 8px;">
-                <button onclick="restoreItem('${
-                  item.trashId
-                }')">Restore</button>
-                <button class="btn-danger" onclick="deletePermanently('${
-                  item.trashId
-                }')">Delete Permanently</button>
+                <button onclick="restoreItem('${item.trashId}')">Restore</button>
+                <button class="btn-danger" onclick="deletePermanently('${item.trashId}')">Delete Permanently</button>
               </div>
             </div>`;
         });
